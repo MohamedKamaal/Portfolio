@@ -97,7 +97,7 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
       </nav>
 
       <div class="header-social-links">
-        <a id="github-link" href="https://github.com/MohamedKamaal!" class="github"><i class="bi bi-github"></i></a>
+        <a id="github-link" href="https://github.com/MohamedKamaal" class="github"><i class="bi bi-github"></i></a>
         <a id="linkedin-link" href="https://www.linkedin.com/in/mohamedkamal-backend/" class="linkedin"><i class="bi bi-linkedin"></i></a>
       </div>
 
@@ -385,7 +385,7 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-graphics">
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
               <div class="portfolio-card">
                 <div class="portfolio-image">
                   <img src="assets/img/portfolio/index2.JPG" class="img-fluid" alt="" loading="lazy">
@@ -404,7 +404,7 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-motion">
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
               <div class="portfolio-card">
                 <div class="portfolio-image">
                   <img src="assets/img/portfolio/blog-doc.JPG" class="img-fluid" alt="" loading="lazy">
@@ -686,13 +686,8 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
     });
     
     emailjs.sendForm('portfolio-contact', 'template_20xqkne', this)
-      .then(function() {
-        alert('Message sent successfully!');
-        document.getElementById('contactForm').reset();
-      }, function(error) {
-        alert('Failed to send message: ' + JSON.stringify(error));
-      });
-  });
+  .then(() => { alert('Message sent!'); this.reset(); },
+        (err) => { console.error(err); alert('Send failed — please email me directly.'); });
 </script>
 
 <!-- =========================================================
