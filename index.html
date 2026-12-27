@@ -615,20 +615,28 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
         <div class="contact-form card" data-aos="fade-up" data-aos-delay="300">
           <div class="card-body p-4 p-lg-5">
             <form id="contactForm">
-              <div class="mb-3">
-                <label for="name" class="form-label">Name</label>
-                <input type="text" class="form-control" id="name" name="name" required>
-              </div>
-              <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" name="email" required>
-              </div>
-              <div class="mb-3">
-                <label for="message" class="form-label">Message</label>
-                <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Send Message</button>
-            </form>
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="contactSubmitBtn">Send Message</button>
+          </form>
+            <!-- nicer inline feedback -->
+<div class="form-feedback" id="formFeedback" role="status" aria-live="polite">
+  <i class="bi bi-check-circle-fill" id="feedbackIcon"></i>
+  <span>
+    <span class="fb-title" id="feedbackTitle"></span>
+    <span id="feedbackText"></span>
+  </span>
+</div>
           </div>
         </div>
       </div>
@@ -670,24 +678,82 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
 <!-- EmailJS Script -->
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 <script>
-  (function() {
+  (function () {
     emailjs.init("EdZtPNpj-SoyHEKSR");
-  })();
 
-  document.getElementById('contactForm').addEventListener('submit', function(event) {
-    event.preventDefault();
-    
-    // Track form submission with properties
-    amplitude.track("Contact Form Submitted", {
+    var form      = document.getElementById('contactForm');
+    var submitBtn = document.getElementById('contactSubmitBtn');
+    var feedback  = document.getElementById('formFeedback');
+    var fbIcon    = document.getElementById('feedbackIcon');
+    var fbTitle   = document.getElementById('feedbackTitle');
+    var fbText    = document.getElementById('feedbackText');
+    var hideTimer = null;
+
+    function showFeedback(type, title, text) {
+      clearTimeout(hideTimer);
+      feedback.classList.remove('success', 'error', 'show');
+      // force reflow so the fade-in always replays
+      void feedback.offsetWidth;
+
+      feedback.classList.add(type, 'show');
+      fbIcon.className = type === 'success'
+        ? 'bi bi-check-circle-fill'
+        : 'bi bi-exclamation-triangle-fill';
+      fbTitle.textContent = title;
+      fbText.textContent  = text;
+
+      // auto-hide success after 6s (errors stay until next attempt)
+      if (type === 'success') {
+        hideTimer = setTimeout(function () {
+          feedback.classList.remove('show');
+        }, 6000);
+      }
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      // basic guard: let browser show its own required-field UI if empty
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      amplitude.track("Contact Form Submitted", {
         form_id: "contactForm",
         has_name: document.getElementById("name").value.length > 0,
         has_email: document.getElementById("email").value.length > 0,
         has_message: document.getElementById("message").value.length > 0
+      });
+
+      // loading state
+      submitBtn.classList.add('is-loading');
+      submitBtn.disabled = true;
+      feedback.classList.remove('show');
+
+      emailjs.sendForm('portfolio-contact', 'template_20xqkne', form)
+        .then(function () {
+          submitBtn.classList.remove('is-loading');
+          submitBtn.disabled = false;
+          form.reset();
+          showFeedback(
+            'success',
+            'Message sent!',
+            'Thanks for reaching out — I\'ll get back to you within 24 hours.'
+          );
+        })
+        .catch(function (error) {
+          console.error('EmailJS error:', error);
+          submitBtn.classList.remove('is-loading');
+          submitBtn.disabled = false;
+          showFeedback(
+            'error',
+            'Something went wrong.',
+            'Please try again, or email me directly at muhamedkamal@outlook.com.'
+          );
+        });
     });
-    
-    emailjs.sendForm('portfolio-contact', 'template_20xqkne', this)
-  .then(() => { alert('Message sent!'); this.reset(); },
-        (err) => { console.error(err); alert('Send failed — please email me directly.'); });
+  })();
 </script>
 
 <!-- =========================================================
