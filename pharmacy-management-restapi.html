@@ -2,21 +2,31 @@
 <html lang="en">
 
 <head>
-  <script src="https://cdn.amplitude.com/script/8e28e9e78c029d2d1911ffaacb7d4210.js"></script><script>window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1}));window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":true,"autocapture":true});</script>
+  <script src="https://cdn.amplitude.com/script/8e28e9e78c029d2d1911ffaacb7d4210.js"></script>
+  <script>
+    window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1}));
+    window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":true,"autocapture":true});
+  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-15NHSFSNCS"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-15NHSFSNCS');
   </script>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Pharmacy-Management Rest API </title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+  <title>Pharmacy Management REST API — Mohamed Kamal</title>
+  <meta name="description" content="Django REST API for pharmacy operations: inventory, sales, suppliers, orders, JWT auth, Swagger docs, deployed on AWS EC2.">
+  <meta name="keywords" content="Django REST API, pharmacy management, DRF, JWT, PostgreSQL, Swagger, AWS EC2">
+  <link rel="canonical" href="https://mohamedkamalportfolio.netlify.app/pharmacy-management-restapi.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pharmacy Management REST API — Mohamed Kamal">
+  <meta property="og:description" content="Django REST API for pharmacy operations: inventory, sales, suppliers, orders, JWT auth, Swagger docs.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mohamedkamalportfolio.netlify.app/pharmacy-management-restapi.html">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -36,14 +46,6 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: EasyFolio
-  * Template URL: https://bootstrapmade.com/easyfolio-bootstrap-portfolio-template/
-  * Updated: Feb 21 2025 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
 </head>
 
 <body class="portfolio-details-page">
@@ -52,27 +54,24 @@
     <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
-        <h1 class="sitename">MohamedKamalPortofolio</h1>
+        <h1 class="sitename">Mohamed Kamal Portfolio</h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="../Portfolio/index.html#hero">Home</a></li>
-          <li><a href="../Portfolio/index.html#about">About</a></li>
-          <li><a href="../Portfolio/index.html#resume">Resume</a></li>
-          <li><a href="../Portfolio/index.html#portfolio">Portfolio</a></li>
-          <li><a href="../Portfolio/index.html#services">Services</a></li>
-          
-          <li><a href="../#contact">Contact</a></li>
+          <li><a href="index.html#hero">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#portfolio">Portfolio</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
       <div class="header-social-links">
-        <a href="https://github.com/MohamedKamaal/" class="github"><i class="bi bi-github"></i></a>
-        <a href="https://www.linkedin.com/in/mohamedkamal-backend/" class="linkedin"><i class="bi bi-linkedin"></i></a>
+        <a href="https://github.com/MohamedKamaal/" class="github" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/mohamedkamal-backend/" class="linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
       </div>
 
     </div>
@@ -85,83 +84,75 @@
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-          
+            <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="index.html#portfolio">Portfolio</a></li>
+            <li class="breadcrumb-item active current">Pharmacy Management REST API</li>
           </ol>
         </nav>
       </div>
 
       <div class="title-wrapper">
-        <h1>Pharmacy management Rest API </h1>
-        <p>Rest API</p>
+        <h1>Pharmacy Management REST API</h1>
+        <p>REST API</p>
       </div>
     </div><!-- End Page Title -->
 
     <!-- Portfolio Details Section -->
-<section id="portfolio-details" class="portfolio-details section">
+    <section id="portfolio-details" class="portfolio-details section">
 
-  <div class="container" data-aos="fade-up">
+      <div class="container" data-aos="fade-up">
 
-    <div class="row gy-4 g-lg-5">
-      <div class="col-lg-6">
-        <img src="assets/img/portfolio/pharma-doc.JPG" class="img-fluid mb-4" alt="Documenation">
-        <img src="assets/img/portfolio/pharma-swagger.JPG" class="img-fluid mb-4" alt="Documenation2">
-        <img src="assets/img/portfolio/pharma-admin.JPG" class="img-fluid mb-4" alt="Admin Inteface">
-        
-      </div>
+        <div class="row gy-4 g-lg-5">
+          <div class="col-lg-6">
+            <img src="assets/img/portfolio/pharma-doc.JPG" class="img-fluid mb-4" alt="Pharmacy API documentation">
+            <img src="assets/img/portfolio/pharma-swagger.JPG" class="img-fluid mb-4" alt="Swagger UI documentation">
+            <img src="assets/img/portfolio/pharma-admin.JPG" class="img-fluid mb-4" alt="Admin interface">
+          </div>
 
-      <div class="col-lg-6">
+          <div class="col-lg-6">
+            <div class="position-sticky" style="top: 40px">
+              <div class="portfolio-description">
+                <h2>Pharmacy Management REST API</h2>
+                <p>
+                  A robust and scalable RESTful API built with Django and Django REST Framework to streamline pharmacy operations. The system manages medicine inventory, sales, suppliers, and orders with detailed role-based access for admins, pharmacists, and staff.
+                </p>
 
-        <div class="position-sticky" style="top: 40px">
-          <div class="portfolio-description">
-  <h2>Pharmacy Management REST API</h2>
-  <p>
-    A robust and scalable RESTful API built with Django and Django REST Framework to streamline pharmacy operations. The system manages medicine inventory, sales, suppliers, and orders with detailed role-based access for admins, pharmacists, and staff.
-  </p>
+                <p>
+                  Key features include JWT-based user authentication, hierarchical medicine categories, batch and supplier tracking, order and sales processing, and real-time reporting. The API also integrates geo-support for Egyptian cities and offers auto-generated Swagger documentation.
+                </p>
 
-  <p>
-    Key features include JWT-based user authentication, hierarchical medicine categories, batch and supplier tracking, order and sales processing, and real-time reporting. The API also integrates geo-support for Egyptian cities and offers auto-generated Swagger documentation.
-  </p>
+                <p>
+                  Built with performance and extensibility in mind, the system follows REST best practices, includes automated testing, and is deployed on AWS EC2 for real-world cloud experience.
+                </p>
+              </div>
 
-  <p>
-    Built with performance and extensibility in mind, the system follows REST best practices, includes automated testing, and is deployed on AWS EC2 for real-world cloud experience.
-  </p>
-</div>
-
-          <div class="portfolio-info mt-5">
-            <h3>Project Information</h3>
-            <ul>
-              <li><strong>Category</strong>: Rest API</li>
-              <li><strong>Client</strong>: Portfolio Project</li>
-              <li><strong>Project Date</strong>: 01 March, 2025</li>
-
-              <li><a href="https://github.com/MohamedKamaal/pharmacy-management-api" class="btn-visit align-self-start" target="_blank">Visit github repository</a></li>
-
-              <li><a href="http://56.228.60.131/" class="btn-visit align-self-start" target="_blank">Visit Website</a></li>
-            </ul>
+              <div class="portfolio-info mt-5">
+                <h3>Project Information</h3>
+                <ul>
+                  <li><strong>Category</strong>: REST API</li>
+                  <li><strong>Client</strong>: Portfolio Project</li>
+                  <li><strong>Project Date</strong>: 01 March, 2025</li>
+                  <li><a href="https://github.com/MohamedKamaal/pharmacy-management-api" class="btn-visit align-self-start" target="_blank" rel="noopener">Visit GitHub repository</a></li>
+                  <li><a href="http://56.228.60.131/" class="btn-visit align-self-start" target="_blank" rel="noopener">Visit Website</a></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
 
       </div>
-    </div>
 
-  </div>
-
-</section><!-- /Portfolio Details Section -->
-
+    </section><!-- /Portfolio Details Section -->
 
   </main>
 
   <footer id="footer" class="footer">
-
     <div class="container">
-      
       <div class="social-links d-flex justify-content-center">
-        <a href="https://github.com/MohamedKamaal?tab=repositories"><i class="bi bi-github"></i></a>
-        <a href="https://www.linkedin.com/in/mohamedkamal-backend/"><i class="bi bi-linkedin"></i></a>
+        <a href="https://github.com/MohamedKamaal?tab=repositories" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/mohamedkamal-backend/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
       </div>
-      
     </div>
-
   </footer>
 
   <!-- Scroll Top -->
@@ -169,9 +160,7 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
@@ -183,5 +172,3 @@
 </body>
 
 </html>
-
-
