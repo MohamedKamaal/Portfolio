@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script src="https://cdn.amplitude.com/script/8e28e9e78c029d2d1911ffaacb7d4210.js"></script><script>window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1}));window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":true,"autocapture":true});</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-15NHSFSNCS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-15NHSFSNCS');
+  </script>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>AKM Analytics — Marketing Analytics & Reporting Platform</title>
+  <meta name="description" content="Backend engineering for a SaaS analytics platform aggregating marketing data from Google Ads, Meta, Shopify, Stripe, and more into unified dashboards.">
+  <meta name="keywords" content="Django, OAuth2, Stripe, Celery, PostgreSQL, analytics, marketing, Looker Studio">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Noto+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Questrial:wght@400&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="portfolio-details-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">MohamedKamalPortofolio</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="../#hero">Home</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#resume">Resume</a></li>
+          <li><a href="../#portfolio">Portfolio</a></li>
+          <li><a href="../#services">Services</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        <a href="https://github.com/MohamedKamaal/" class="github"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/mohamedkamal-backend/" class="linkedin"><i class="bi bi-linkedin"></i></a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="breadcrumbs">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb"></ol>
+        </nav>
+      </div>
+
+      <div class="title-wrapper">
+        <h1>AKM Analytics</h1>
+        <p>Marketing Analytics & Reporting Platform</p>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Portfolio Details Section -->
+    <section id="portfolio-details" class="portfolio-details section">
+      <div class="container" data-aos="fade-up">
+        <div class="row gy-4 g-lg-5">
+
+          <!-- LEFT COLUMN -->
+          <div class="col-lg-6">
+
+            <h3 class="mb-3">Architecture Overview</h3>
+            <p>
+              Backend engineering for a SaaS analytics platform that aggregates marketing data from multiple
+              advertising platforms into unified business dashboards. My work focused on reusable integrations,
+              authentication services, subscription billing, asynchronous processing, and scalable architecture.
+            </p>
+
+            <div class="mb-4 p-3 bg-light rounded border">
+              <strong>Client</strong> → <strong>Django REST API</strong> → <strong>PostgreSQL / Redis</strong> → <strong>Celery Workers</strong> → <strong>External APIs (Google Ads, Meta, Shopify, Stripe…)</strong> → <strong>Reporting Tables</strong> → <strong>Looker Studio</strong>
+            </div>
+
+            <h3 class="mb-3">Platforms Integrated</h3>
+            <div class="mb-4 p-3 bg-light rounded border">
+              <ul class="mb-0">
+                <li>Google Ads</li>
+                <li>YouTube Analytics</li>
+                <li>Meta (Facebook / Instagram)</li>
+                <li>Pinterest Ads</li>
+                <li>Reddit Ads</li>
+                <li>Shopify</li>
+                <li>WooCommerce</li>
+                <li>Stripe (billing)</li>
+              </ul>
+            </div>
+
+            <h3 class="mb-3">Database Diagram</h3>
+            <div class="mb-4 p-3 bg-light rounded border">
+              <code>
+                Organization ──&lt; IntegrationAccount (platform, OAuth tokens)<br>
+                IntegrationAccount ──&lt; SyncJob (status, last_run, cursor)<br>
+                Organization ──&lt; Subscription (Stripe customer, plan, trial)<br>
+                Organization ──&lt; ReportDataset (normalized metrics)<br>
+                ReportDataset ──&lt; MetricRow (date, dimensions, values)
+              </code>
+            </div>
+
+            <h3 class="mb-3">API Example</h3>
+            <div class="mb-4 p-3 bg-light rounded border">
+              <code>
+                POST /api/v1/integrations/{platform}/connect/<br><br>
+                {<br>
+                &nbsp;&nbsp;"redirect_url": "https://accounts.google.com/o/oauth2/v2/auth?..."<br>
+                }<br><br>
+                GET /api/v1/reports/summary/?from=2025-05-01&amp;to=2025-05-31<br><br>
+                {<br>
+                &nbsp;&nbsp;"spend": 12450.00,<br>
+                &nbsp;&nbsp;"impressions": 982340,<br>
+                &nbsp;&nbsp;"clicks": 21455,<br>
+                &nbsp;&nbsp;"conversions": 812<br>
+                }
+              </code>
+            </div>
+
+            <h3 class="mb-3">Screenshots</h3>
+            <img src="assets/img/portfolio/akm-analytics-integrations.png" class="img-fluid mb-4" alt="Integrations Dashboard">
+            <img src="assets/img/portfolio/akm-analytics-report.png" class="img-fluid mb-4" alt="Reporting Dashboard">
+            <img src="assets/img/portfolio/akm-analytics-billing.png" class="img-fluid mb-4" alt="Stripe Billing">
+
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="col-lg-6">
+            <div class="position-sticky" style="top: 40px">
+
+              <div class="portfolio-description">
+                <h2>Project Overview</h2>
+                <p>
+                  AKM Analytics collects marketing data from numerous external platforms and transforms it into
+                  business reports displayed through Looker Studio dashboards. My work focused on designing
+                  reusable integrations, authentication services, subscription billing, asynchronous processing,
+                  and scalable backend architecture.
+                </p>
+              </div>
+
+              <div class="portfolio-info mt-4">
+                <h3>Tech Stack</h3>
+                <ul>
+                  <li><strong>Backend</strong>: Python, Django, Django REST Framework</li>
+                  <li><strong>Auth</strong>: OAuth2 (Google, Meta, Shopify, etc.), token management</li>
+                  <li><strong>Billing</strong>: Stripe (subscriptions, webhooks, invoices, trials, plan limits)</li>
+                  <li><strong>Async</strong>: Celery, Redis, Celery Beat</li>
+                  <li><strong>Database</strong>: PostgreSQL</li>
+                  <li><strong>Reporting</strong>: Looker Studio data pipelines</li>
+                  <li><strong>DevOps</strong>: Docker, GitHub Actions, Linux, AWS</li>
+                </ul>
+              </div>
+
+              <div class="portfolio-info
