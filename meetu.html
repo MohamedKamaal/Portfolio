@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script src="https://cdn.amplitude.com/script/8e28e9e78c029d2d1911ffaacb7d4210.js"></script><script>window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1}));window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":true,"autocapture":true});</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-15NHSFSNCS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-15NHSFSNCS');
+  </script>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>MeetU — Appointment Scheduling Platform</title>
+  <meta name="description" content="Calendly-style appointment scheduling platform with Google Calendar sync, OAuth2, availability engine, and async reminders.">
+  <meta name="keywords" content="Django, DRF, OAuth2, Google Calendar, Celery, Redis, PostgreSQL, scheduling">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Noto+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Questrial:wght@400&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="portfolio-details-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">MohamedKamalPortofolio</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="../#hero">Home</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#resume">Resume</a></li>
+          <li><a href="../#portfolio">Portfolio</a></li>
+          <li><a href="../#services">Services</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        <a href="https://github.com/MohamedKamaal/" class="github"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/mohamedkamal-backend/" class="linkedin"><i class="bi bi-linkedin"></i></a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="breadcrumbs">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb"></ol>
+        </nav>
+      </div>
+
+      <div class="title-wrapper">
+        <h1>MeetU</h1>
+        <p>Calendly-style Appointment Scheduling Platform</p>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Portfolio Details Section -->
+    <section id="portfolio-details" class="portfolio-details section">
+      <div class="container" data-aos="fade-up">
+        <div class="row gy-4 g-lg-5">
+
+          <!-- LEFT COLUMN: Architecture, DB, API, Screenshots -->
+          <div class="col-lg-6">
+
+            <h3 class="mb-3">Architecture Overview</h3>
+            <p>
+              A production-oriented scheduling platform that enables professionals to share booking links,
+              synchronize Google Calendar availability, and automatically create meetings through secure
+              OAuth2 integrations.
+            </p>
+
+            <div class="mb-4 p-3 bg-light rounded border">
+              <strong>Client</strong> → <strong>Django REST API</strong> → <strong>PostgreSQL / Redis</strong> → <strong>Celery Workers</strong> → <strong>Google Calendar API / FreeBusy API</strong>
+            </div>
+
+            <h3 class="mb-3">Database Diagram</h3>
+            <div class="mb-4 p-3 bg-light rounded border">
+              <code>
+                User ──&lt; CalendarAccount (OAuth tokens)<br>
+                User ──&lt; AvailabilityRule (weekly schedule)<br>
+                User ──&lt; BookingLink (slug, duration, buffers)<br>
+                BookingLink ──&lt; Booking (start, end, timezone, status)<br>
+                Booking ──&gt; CalendarEvent (Google event id)
+              </code>
+            </div>
+
+            <h3 class="mb-3">API Example</h3>
+            <div class="mb-4 p-3 bg-light rounded border">
+              <code>
+                GET /api/v1/booking-links/{slug}/availability/?date=2025-06-01<br><br>
+                {<br>
+                &nbsp;&nbsp;"timezone": "Africa/Cairo",<br>
+                &nbsp;&nbsp;"slots": [<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{"start": "2025-06-01T09:00:00+02:00", "end": "2025-06-01T09:30:00+02:00"},<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{"start": "2025-06-01T09:30:00+02:00", "end": "2025-06-01T10:00:00+02:00"}<br>
+                &nbsp;&nbsp;]<br>
+                }
+              </code>
+            </div>
+
+            <h3 class="mb-3">Screenshots</h3>
+            <img src="assets/img/portfolio/meetu-booking.png" class="img-fluid mb-4" alt="Booking Page">
+            <img src="assets/img/portfolio/meetu-availability.png" class="img-fluid mb-4" alt="Availability Settings">
+            <img src="assets/img/portfolio/meetu-confirmation.png" class="img-fluid mb-4" alt="Booking Confirmation">
+
+          </div>
+
+          <!-- RIGHT COLUMN: Sticky Info -->
+          <div class="col-lg-6">
+            <div class="position-sticky" style="top: 40px">
+
+              <div class="portfolio-description">
+                <h2>Project Overview</h2>
+                <p>
+                  MeetU is a backend-focused scheduling platform inspired by Calendly. The application allows
+                  hosts to connect their Google Calendar, define weekly availability, and share a personalized
+                  booking link. Clients can reserve available time slots without creating an account.
+                </p>
+                <p>
+                  The project emphasizes scalable backend architecture, calendar synchronization, asynchronous
+                  processing, automated testing, and third-party integrations.
+                </p>
+              </div>
+
+              <div class="portfolio-info mt-4">
+                <h3>Tech Stack</h3>
+                <ul>
+                  <li><strong>Backend</strong>: Python, Django, Django REST Framework</li>
+                  <li><strong>Auth</strong>: JWT, OAuth2 (Google), Social Login</li>
+                  <li><strong>Calendar</strong>: Google Calendar API, FreeBusy API</li>
+                  <li><strong>Async</strong>: Celery, Celery Beat, Redis</li>
+                  <li><strong>Database</strong>: PostgreSQL</li>
+                  <li><strong>Testing</strong>: Pytest, Factory Boy, mocked Google APIs</li>
+                  <li><strong>DevOps</strong>: Docker, GitHub Actions</li>
+                  <li><strong>Docs</strong>: OpenAPI / Swagger</li>
+                </ul>
+              </div>
+
+              <div class="portfolio-info mt-4">
+                <h3>Engineering Challenges</h3>
+                <ul>
+                  <li><strong>Google OAuth Flow</strong> — access tokens, refresh tokens, token renewal, encrypted storage</li>
+                  <li><strong>Availability Engine</strong> — weekly schedules, busy intervals, interval merging, buffers, timezone conversion</li>
+                  <li><strong>Calendar Sync</strong> — FreeBusy queries, event creation, reminders</li>
+                  <li><strong>Background Processing</strong> — Celery + Redis for reminders and sync jobs</li>
+                  <li><strong>Testing</strong> — Factory Boy, mocking Google APIs, integration tests with pytest</li>
+                </ul>
+              </div>
+
+              <div class="portfolio-info mt-4">
+                <h3>What I Learned</h3>
+                <ul>
+                  <li>OAuth2 flows and token lifecycle management</li>
+                  <li>Designing reusable service layers for third-party APIs</li>
+                  <li>Interval arithmetic and timezone-safe scheduling</li>
+                  <li>Async task design and failure handling with Celery</li>
+                  <li>API design and OpenAPI documentation</li>
+                </ul>
+              </div>
+
+              <div class="portfolio-info mt-4">
+                <h3>Project Information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Backend / Scheduling SaaS</li>
+                  <li><strong>Client</strong>: Personal Project</li>
+                  <li><strong>Project Date</strong>: 2025</li>
+                  <li>
+                    <a href="https://github.com/MohamedKamaal/" class="btn-visit align-self-start" target="_blank">
+                      Visit GitHub Repository
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section><!-- /Portfolio Details Section -->
+
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="social-links d-flex justify-content-center">
+        <a href="https://github.com/MohamedKamaal?tab=repositories"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/mohamedkamal-backend/"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
