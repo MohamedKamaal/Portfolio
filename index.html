@@ -12,7 +12,6 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
 // CUSTOM USER PROPERTIES (RESTORED)
 // =========================================================
 (function() {
-    // Set default custom user properties
     window.amplitude.setUserProperties({
         "visitor_type": "portfolio_viewer",
         "user_role": "backend_developer",
@@ -21,20 +20,11 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
         "screen_resolution": screen.width + "x" + screen.height || "unknown"
     });
     
-    // Dynamic: If user came from LinkedIn, update visitor_type
     if (document.referrer && document.referrer.includes("linkedin")) {
-        window.amplitude.setUserProperties({
-            "visitor_type": "recruiter",
-            "source": "linkedin"
-        });
+        window.amplitude.setUserProperties({ "visitor_type": "recruiter", "source": "linkedin" });
     }
-    
-    // Dynamic: If user came from GitHub
     if (document.referrer && document.referrer.includes("github")) {
-        window.amplitude.setUserProperties({
-            "visitor_type": "peer_developer",
-            "source": "github"
-        });
+        window.amplitude.setUserProperties({ "visitor_type": "peer_developer", "source": "github" });
     }
 })();
 </script>
@@ -45,14 +35,13 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-15NHSFSNCS');
   </script>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Mohamed Kamal Portfolio</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+  <title>Mohamed Kamal — Backend Engineer | Django, DRF, SaaS</title>
+  <meta name="description" content="Backend Engineer building production-ready SaaS platforms with Django, DRF, PostgreSQL, Celery, Redis, Docker, and third-party integrations.">
+  <meta name="keywords" content="Backend Engineer, Django, DRF, SaaS, PostgreSQL, Celery, Redis, OAuth2, Stripe, API">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -81,7 +70,7 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
     <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <h1 class="sitename">Mohamed Kamal Portfolio</h1>
+        <h1 class="sitename">Mohamed Kamal</h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
@@ -108,14 +97,11 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
 
     <!-- Hero Section -->
     <section id="hero" class="hero section">
-
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-
         <div class="row align-items-center content">
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
 
-
-            <h2>Backend Engineer Building production-ready SaaS platforms with Django, Django REST Framework, PostgreSQL, Celery, Redis, Docker, and third-party integrations</h2>
+            <h2>Backend Engineer building production-ready SaaS platforms with Django, Django REST Framework, PostgreSQL, Celery, Redis, Docker, and third-party integrations</h2>
             <p class="lead">Focused on scalable API architecture, authentication, background processing, testing, and distributed backend systems.</p>
             <div class="cta-buttons" data-aos="fade-up" data-aos-delay="300">
               <a id="hero-view-work-btn" href="#portfolio" class="btn btn-primary">View My Work</a>
@@ -123,11 +109,11 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
             </div>
             <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
               <div class="stat-item">
-                <span class="stat-number">2+</span>
+                <span class="stat-number">1.5+</span>
                 <span class="stat-label">Years Professional Experience</span>
               </div>
               <div class="stat-item">
-                <span class="stat-number">3+</span>
+                <span class="stat-number">3</span>
                 <span class="stat-label">Production SaaS Platforms</span>
               </div>
               <div class="stat-item">
@@ -144,266 +130,222 @@ window.amplitude.init('8e28e9e78c029d2d1911ffaacb7d4210', {"fetchRemoteConfig":t
             </div>
           </div>
         </div>
-
       </div>
-
     </section><!-- /Hero Section -->
 
     <!-- About Section -->
-<section id="about" class="about section light-background">
+    <section id="about" class="about section light-background">
 
-  <!-- Section Title -->
-  <div class="container section-title" data-aos="fade-up">
-    <h2>About</h2>
-    <div class="title-shape">
-      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 0,10 C 40,0 60,20 100,10 C 140,0 160,20 200,10" fill="none" stroke="currentColor" stroke-width="2"></path>
-      </svg>
-    </div>
-    <p>Backend Engineer with professional experience designing and maintaining production SaaS applications used by real customers.
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+        <div class="title-shape">
+          <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 0,10 C 40,0 60,20 100,10 C 140,0 160,20 200,10" fill="none" stroke="currentColor" stroke-width="2"></path>
+          </svg>
+        </div>
+        <p>Backend Engineer with professional experience designing and maintaining production SaaS applications used by real customers.
 
 I specialize in building scalable REST APIs with Django and Django REST Framework, implementing authentication and authorization systems, integrating third-party APIs, optimizing PostgreSQL databases, and developing asynchronous workflows using Celery and Redis.
 
 I enjoy solving complex backend problems through clean architecture, testing, and maintainable software design.</p>
-  </div>
-  <!-- End Section Title -->
-
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-    <div class="row align-items-center">
-      <div class="col-lg-6 position-relative" data-aos="fade-right" data-aos-delay="200">
-        <div class="about-image">
-          <img src="assets/img/profile/profile-square-2.jpg" alt="Profile Image" class="img-fluid rounded-4">
-        </div>
       </div>
 
-      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-        <div class="about-content">
-          <span class="subtitle">Who I Am</span>
-
-          <h2>Backend Engineer</h2>
-
-          <p class="lead mb-4">I specialize in building and maintaining RESTful APIs using Django and Django REST Framework. My focus is on clean, maintainable code, efficient database design, and delivering secure, well-tested back-end systems.</p>
-
-          <p class="mb-4">I'm currently exploring Docker, system design, and automation, with a strong interest in solving real-world problems through well-structured back-end logic.</p>
-
-          <div class="personal-info">
-            <div class="row g-4">
-              <div class="col-6">
-                <div class="info-item">
-                  <span class="label">Name</span>
-                  <span class="value">Mohamed Kamaal</span>
-                </div>
-              </div>
-
-              <div class="col-6">
-                <div class="info-item">
-                  <span class="label">Phone</span>
-                  <span class="value">+201020419495</span>
-                </div>
-              </div>
-
-
-              <div class="col-6">
-                <div class="info-item">
-                  <span class="label">Email</span>
-                  <span class="value">muhamedkamal@outlook.com</span>
-                </div>
-              </div>
-
-              <div class="col-6">
-                <div class="info-item">
-                  <span class="label">Occupation</span>
-                  <span class="value">Back-End Engineer</span>
-                </div>
-              </div>
-
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row align-items-center">
+          <div class="col-lg-6 position-relative" data-aos="fade-right" data-aos-delay="200">
+            <div class="about-image">
+              <img src="assets/img/profile/profile-square-2.jpg" alt="Profile Image" class="img-fluid rounded-4">
             </div>
           </div>
 
-          <div class="signature mt-4">
-            
-            <div class="signature-info">
-              <h4>Mohamed Kamal</h4>
-              <p>Backend Engineer • Building Reliable APIs & Scalable SaaS Systems</p>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <div class="about-content">
+              <span class="subtitle">Who I Am</span>
+              <h2>Backend Engineer</h2>
+              <p class="lead mb-4">I specialize in building and maintaining RESTful APIs using Django and Django REST Framework. My focus is on clean, maintainable code, efficient database design, and delivering secure, well-tested back-end systems.</p>
+              <p class="mb-4">I'm currently exploring Docker, system design, and automation, with a strong interest in solving real-world problems through well-structured back-end logic.</p>
+
+              <div class="personal-info">
+                <div class="row g-4">
+                  <div class="col-6">
+                    <div class="info-item">
+                      <span class="label">Name</span>
+                      <span class="value">Mohamed Kamal</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="info-item">
+                      <span class="label">Phone</span>
+                      <span class="value">+201020419495</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="info-item">
+                      <span class="label">Email</span>
+                      <span class="value">muhamedkamal@outlook.com</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="info-item">
+                      <span class="label">Occupation</span>
+                      <span class="value">Back-End Engineer</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="signature mt-4">
+                <div class="signature-info">
+                  <h4>Mohamed Kamal</h4>
+                  <p>Backend Engineer • Building Reliable APIs & Scalable SaaS Systems</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-
-  </div>
-
-</section>
-<!-- /About Section -->
-
+    </section><!-- /About Section -->
 
     <!-- Skills Section -->
-<section id="skills" class="skills section">
+    <section id="skills" class="skills section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4 skills-animation">
 
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="skill-box">
+              <h3>Python</h3>
+              <p>Building production-grade backend applications with modern Python, emphasizing clean architecture, maintainability, and performance.</p>
+            </div>
+          </div>
 
-    <div class="row g-4 skills-animation">
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="skill-box">
+              <h3>Django & Django REST Framework</h3>
+              <p>Designing secure REST APIs, authentication systems, permissions, serializers, and scalable backend services.</p>
+            </div>
+          </div>
 
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-        <div class="skill-box">
-          <h3>Python</h3>
-          <p>Building production-grade backend applications with modern Python, emphasizing clean architecture, maintainability, and performance.</p>
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="skill-box">
+              <h3>PostgreSQL & Redis</h3>
+              <p>Designing relational databases, optimizing queries, caching data, and supporting high-performance backend workloads.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+            <div class="skill-box">
+              <h3>Asynchronous Processing</h3>
+              <p>Building reliable background workflows using Celery and Redis for scheduling, notifications, and long-running tasks.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
+            <div class="skill-box">
+              <h3>API Integrations</h3>
+              <p>Integrating third-party services including Google APIs, Stripe, OAuth providers, webhooks, and external REST APIs.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="600">
+            <div class="skill-box">
+              <h3>Testing & Quality</h3>
+              <p>Writing unit and integration tests with Pytest, Factory Boy, mocking, and CI workflows to maintain reliable software.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="700">
+            <div class="skill-box">
+              <h3>DevOps & Deployment</h3>
+              <p>Containerizing applications with Docker, managing Linux environments, configuring Nginx and Gunicorn, and automating deployments.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="800">
+            <div class="skill-box">
+              <h3>Software Architecture</h3>
+              <p>Applying service-oriented architecture, clean code principles, caching strategies, authentication, and scalable backend design.</p>
+            </div>
+          </div>
+
         </div>
       </div>
+    </section>
 
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-        <div class="skill-box">
-          <h3>Django & Django REST Framework</h3>
-          <p>Designing secure REST APIs, authentication systems, permissions, serializers, and scalable backend services.</p>
+    <!-- Backend Engineering Expertise Section -->
+    <section id="architecture" class="services section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Backend Engineering Expertise</h2>
+        <div class="title-shape">
+          <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 0,10 C 40,0 60,20 100,10 C 140,0 160,20 200,10" fill="none" stroke="currentColor" stroke-width="2"></path>
+          </svg>
+        </div>
+        <p>I enjoy designing reliable backend systems that are maintainable, scalable, and ready for production.</p>
+      </div>
+
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="service-item">
+              <i class="bi bi-diagram-3 icon"></i>
+              <h3>API Design</h3>
+              <p>Designing RESTful APIs with clear resource modeling, authentication, versioning, validation, and maintainable service layers.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="service-item">
+              <i class="bi bi-shield-lock icon"></i>
+              <h3>Authentication & Authorization</h3>
+              <p>JWT, OAuth2, Google OAuth, role-based permissions, object-level authorization, and secure access control.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="service-item">
+              <i class="bi bi-plug icon"></i>
+              <h3>Third-Party Integrations</h3>
+              <p>Integrating Google APIs, payment providers, webhooks, email services, and external REST APIs.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="service-item">
+              <i class="bi bi-clock-history icon"></i>
+              <h3>Background Processing</h3>
+              <p>Building asynchronous workflows with Celery and Redis for notifications, scheduling, retries, and automation.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="service-item">
+              <i class="bi bi-database icon"></i>
+              <h3>Database Engineering</h3>
+              <p>Schema design, query optimization, indexing, transactions, caching strategies, and PostgreSQL performance tuning.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="service-item">
+              <i class="bi bi-box-seam icon"></i>
+              <h3>System Architecture</h3>
+              <p>Applying clean architecture, modular services, dependency separation, testing, and scalable backend design principles.</p>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-        <div class="skill-box">
-          <h3>PostgreSQL & Redis</h3>
-          <p>Designing relational databases, optimizing queries, caching data, and supporting high-performance backend workloads.</p>
+    <section id="resume" class="resume section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 text-center">
+            <a id="resume-btn" href="https://www.dropbox.com/scl/fi/dm3zhlv16dx2i6n92zqvq/MohamedKamal-BackEnd.pdf?rlkey=0bd2xjxhzm3ll7qk5i0rlxhtf&st=5e58uv36&dl=0" class="btn btn-primary btn-lg download-btn" target="_blank">
+              <i class="bi bi-download me-2"></i> View Resume
+            </a>
+          </div>
         </div>
       </div>
-
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-        <div class="skill-box">
-          <h3>Asynchronous Processing</h3>
-          <p>Building reliable background workflows using Celery and Redis for scheduling, notifications, and long-running tasks.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
-        <div class="skill-box">
-          <h3>API Integrations</h3>
-          <p>Integrating third-party services including Google APIs, Stripe, OAuth providers, webhooks, and external REST APIs.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="600">
-        <div class="skill-box">
-          <h3>Testing & Quality</h3>
-          <p>Writing unit and integration tests with Pytest, Factory Boy, mocking, and CI workflows to maintain reliable software.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="700">
-        <div class="skill-box">
-          <h3>DevOps & Deployment</h3>
-          <p>Containerizing applications with Docker, managing Linux environments, configuring Nginx and Gunicorn, and automating deployments.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="800">
-        <div class="skill-box">
-          <h3>Software Architecture</h3>
-          <p>Applying service-oriented architecture, clean code principles, caching strategies, authentication, and scalable backend design.</p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-<!-- Backend Engineering Expertise Section -->
-<section id="architecture" class="services section light-background">
-
-  <div class="container section-title" data-aos="fade-up">
-    <h2>Backend Engineering Expertise</h2>
-
-    <div class="title-shape">
-      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 0,10 C 40,0 60,20 100,10 C 140,0 160,20 200,10"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2">
-        </path>
-      </svg>
-    </div>
-
-    <p>
-      I enjoy designing reliable backend systems that are maintainable,
-      scalable, and ready for production.
-    </p>
-
-  </div>
-
-  <div class="container">
-
-    <div class="row g-4">
-
-      <div class="col-md-6 col-lg-4">
-        <div class="service-item">
-          <i class="bi bi-diagram-3 icon"></i>
-          <h3>API Design</h3>
-          <p>Designing RESTful APIs with clear resource modeling, authentication, versioning, validation, and maintainable service layers.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="service-item">
-          <i class="bi bi-shield-lock icon"></i>
-          <h3>Authentication & Authorization</h3>
-          <p>JWT, OAuth2, Google OAuth, role-based permissions, object-level authorization, and secure access control.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="service-item">
-          <i class="bi bi-plug icon"></i>
-          <h3>Third-Party Integrations</h3>
-          <p>Integrating Google APIs, payment providers, webhooks, email services, and external REST APIs.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="service-item">
-          <i class="bi bi-clock-history icon"></i>
-          <h3>Background Processing</h3>
-          <p>Building asynchronous workflows with Celery and Redis for notifications, scheduling, retries, and automation.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="service-item">
-          <i class="bi bi-database icon"></i>
-          <h3>Database Engineering</h3>
-          <p>Schema design, query optimization, indexing, transactions, caching strategies, and PostgreSQL performance tuning.</p>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="service-item">
-          <i class="bi bi-box-seam icon"></i>
-          <h3>System Architecture</h3>
-          <p>Applying clean architecture, modular services, dependency separation, testing, and scalable backend design principles.</p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<section id="resume" class="resume section">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-6 text-center">
-        <!-- Download Button -->
-        <a id="resume-btn" href="https://www.dropbox.com/scl/fi/dm3zhlv16dx2i6n92zqvq/MohamedKamal-BackEnd.pdf?rlkey=0bd2xjxhzm3ll7qk5i0rlxhtf&st=5e58uv36&dl=0" class="btn btn-primary btn-lg download-btn" target="_blank">
-          <i class="bi bi-download me-2"></i> View Resume
-        </a>
-      </div>
-    </div>
-  </div>
-</section><!-- /Resume Section -->
+    </section><!-- /Resume Section -->
 
     <!-- Portfolio Section -->
     <section id="portfolio" class="portfolio section">
 
-      <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Portfolio</h2>
         <div class="title-shape">
@@ -412,23 +354,84 @@ I enjoy solving complex backend problems through clean architecture, testing, an
           </svg>
         </div>
         <p class="portfolio-intro mb-4">
-  Selected projects demonstrating <strong>problem-solving</strong> through code. 
-  Each case study highlights <strong>technical challenges</strong> and <strong>key solutions</strong>.
-</p>
+          Selected backend engineering case studies — each one highlights
+          <strong>system design decisions</strong>, <strong>architecture</strong>, and <strong>engineering challenges</strong>.
+        </p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
 
           <div class="portfolio-filters-container" data-aos="fade-up" data-aos-delay="200">
             <ul class="portfolio-filters isotope-filters">
-              <li data-filter=".filter-web">Web Development</li>
+              <li data-filter=".filter-saas">SaaS Platforms</li>
+              <li data-filter=".filter-web">Full-Stack Web</li>
             </ul>
           </div>
 
           <div class="row g-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
 
+            <!-- MeetU -->
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-saas">
+              <div class="portfolio-card">
+                <div class="portfolio-image">
+                  <img src="assets/img/portfolio/meetu-cover.png" class="img-fluid" alt="MeetU cover" loading="lazy">
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                      <a href="assets/img/portfolio/meetu-cover.png" class="glightbox preview-link" data-gallery="portfolio-gallery-saas"><i class="bi bi-eye"></i></a>
+                      <a href="meetu.html" class="details-link portfolio-details-link" data-project="MeetU — Appointment Scheduling Platform"><i class="bi bi-arrow-right"></i></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">SaaS Platform</span>
+                  <h3>MeetU — Appointment Scheduling Platform</h3>
+                  <p>Calendly-style scheduling with Google Calendar sync, OAuth2, availability engine, async reminders, and automated tests.</p>
+                </div>
+              </div>
+            </div><!-- End MeetU -->
+
+            <!-- AKM Social -->
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-saas">
+              <div class="portfolio-card">
+                <div class="portfolio-image">
+                  <img src="assets/img/portfolio/akm-social-cover.png" class="img-fluid" alt="AKM Social cover" loading="lazy">
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                      <a href="assets/img/portfolio/akm-social-cover.png" class="glightbox preview-link" data-gallery="portfolio-gallery-saas"><i class="bi bi-eye"></i></a>
+                      <a href="akm-social.html" class="details-link portfolio-details-link" data-project="AKM Social — Multi-tenant Social Media Management SaaS"><i class="bi bi-arrow-right"></i></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">SaaS Platform</span>
+                  <h3>AKM Social — Multi-tenant Social Media Management SaaS</h3>
+                  <p>Production multi-tenant platform with workspace authorization, REST APIs, authentication, background processing, and scalable backend architecture.</p>
+                </div>
+              </div>
+            </div><!-- End AKM Social -->
+
+            <!-- AKM Analytics -->
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-saas">
+              <div class="portfolio-card">
+                <div class="portfolio-image">
+                  <img src="assets/img/portfolio/akm-analytics-cover.png" class="img-fluid" alt="AKM Analytics cover" loading="lazy">
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                      <a href="assets/img/portfolio/akm-analytics-cover.png" class="glightbox preview-link" data-gallery="portfolio-gallery-saas"><i class="bi bi-eye"></i></a>
+                      <a href="akm-analytics.html" class="details-link portfolio-details-link" data-project="AKM Analytics — Marketing Analytics & Reporting Platform"><i class="bi bi-arrow-right"></i></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">SaaS Platform</span>
+                  <h3>AKM Analytics — Marketing Analytics & Reporting Platform</h3>
+                  <p>Marketing analytics platform integrating Google Ads, Meta, Shopify, Stripe, and more to power automated reporting and subscription workflows.</p>
+                </div>
+              </div>
+            </div><!-- End AKM Analytics -->
+
+            <!-- Existing projects stay -->
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
               <div class="portfolio-card">
                 <div class="portfolio-image">
@@ -441,12 +444,12 @@ I enjoy solving complex backend problems through clean architecture, testing, an
                   </div>
                 </div>
                 <div class="portfolio-content">
-                  <span class="category">Web Development</span>
+                  <span class="category">Full-Stack Web</span>
                   <h3>Pharmacy Management Rest API</h3>
-                  <p>Manage parmacy work </p>
+                  <p>Backend REST API for pharmacy management — inventory, orders, and authentication.</p>
                 </div>
               </div>
-            </div><!-- End Portfolio Item -->
+            </div>
 
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
               <div class="portfolio-card">
@@ -454,18 +457,18 @@ I enjoy solving complex backend problems through clean architecture, testing, an
                   <img src="assets/img/portfolio/index2.JPG" class="img-fluid" alt="" loading="lazy">
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="assets/img/portfolio/index2.JPG" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><i class="bi bi-eye"></i></a>
+                      <a href="assets/img/portfolio/index2.JPG" class="glightbox preview-link" data-gallery="portfolio-gallery-web"><i class="bi bi-eye"></i></a>
                       <a href="ecommerce.html" class="details-link portfolio-details-link" data-project="Full Stack Ecommerce Webapp"><i class="bi bi-arrow-right"></i></a>
                     </div>
                   </div>
                 </div>
                 <div class="portfolio-content">
-                  <span class="category">Web Development</span>
-                  <h3>Full stack Ecommerce webapp</h3>
-                  <p>complete Ecommerce webapp.</p>
+                  <span class="category">Full-Stack Web</span>
+                  <h3>Full Stack Ecommerce Webapp</h3>
+                  <p>Django + Tailwind e-commerce with auth, cart, Stripe payments, and admin dashboard.</p>
                 </div>
               </div>
-            </div><!-- End Portfolio Item -->
+            </div>
 
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
               <div class="portfolio-card">
@@ -473,301 +476,223 @@ I enjoy solving complex backend problems through clean architecture, testing, an
                   <img src="assets/img/portfolio/blog-doc.JPG" class="img-fluid" alt="" loading="lazy">
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="assets/img/portfolio/blog-doc.JPG" class="glightbox preview-link" data-gallery="portfolio-gallery-motion"><i class="bi bi-eye"></i></a>
+                      <a href="assets/img/portfolio/blog-doc.JPG" class="glightbox preview-link" data-gallery="portfolio-gallery-web"><i class="bi bi-eye"></i></a>
                       <a href="blog-restapi.html" class="details-link portfolio-details-link" data-project="Blog Rest API"><i class="bi bi-arrow-right"></i></a>
                     </div>
                   </div>
                 </div>
                 <div class="portfolio-content">
-                  <span class="category">Web Development</span>
+                  <span class="category">Full-Stack Web</span>
                   <h3>Blog Rest API</h3>
-                  <p>Medium-like blog rest API.</p>
+                  <p>Medium-like blog REST API with JWT auth, comments, and pagination.</p>
                 </div>
               </div>
-            </div><!-- End Portfolio Item -->
-
-            
+            </div>
 
           </div><!-- End Portfolio Container -->
 
         </div>
-
       </div>
-
     </section><!-- /Portfolio Section -->
 
-
-  <!-- Services Section -->
-<!-- Services Section -->
-<section id="services" class="services section">
-
-  <div class="container section-title" data-aos="fade-up">
-    <h2>Core Expertise</h2>
-    <div class="title-shape">
-      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 0,10 C 40,0 60,20 100,10 C 140,0 160,20 200,10"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2">
-        </path>
-      </svg>
-    </div>
-
-    <p>
-      I design and build reliable backend systems that power SaaS applications,
-      automate business workflows, and integrate with third-party platforms.
-    </p>
-
-  </div>
-
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-    <div class="row align-items-center">
-
-      <div class="col-lg-4 mb-5 mb-lg-0">
-        <h2 class="fw-bold mb-4 servies-title">Backend Engineering</h2>
-
-        <p class="mb-4">
-          From API architecture and authentication to distributed background jobs and
-          third-party integrations, I build backend systems that are secure,
-          maintainable, and ready for production.
-        </p>
-
-        <a href="#contact" class="btn btn-outline-primary">
-          Let's Connect
-        </a>
-
-      </div>
-
-      <div class="col-lg-8">
-
-        <div class="row g-4">
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-item">
-              <i class="bi bi-diagram-3 icon"></i>
-              <h3><a href="#">REST API Architecture</a></h3>
-              <p>Designing scalable REST APIs with Django REST Framework, authentication, permissions, versioning, and maintainable service layers.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-item">
-              <i class="bi bi-plug icon"></i>
-              <h3><a href="#">Third-Party Integrations</a></h3>
-              <p>Integrating payment gateways, Google services, OAuth providers, webhooks, and external APIs into production systems.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="service-item">
-              <i class="bi bi-clock-history icon"></i>
-              <h3><a href="#">Background Processing</a></h3>
-              <p>Building asynchronous workflows with Celery and Redis for scheduling, notifications, retries, and long-running tasks.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
-            <div class="service-item">
-              <i class="bi bi-shield-check icon"></i>
-              <h3><a href="#">Production Engineering</a></h3>
-              <p>Deploying containerized applications, writing automated tests, optimizing PostgreSQL performance, and building reliable backend infrastructure.</p>
-            </div>
-          </div>
-
+    <!-- Services Section -->
+    <section id="services" class="services section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Core Expertise</h2>
+        <div class="title-shape">
+          <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 0,10 C 40,0 60,20 100,10 C 140,0 160,20 200,10" fill="none" stroke="currentColor" stroke-width="2"></path>
+          </svg>
         </div>
-
+        <p>I design and build reliable backend systems that power SaaS applications, automate business workflows, and integrate with third-party platforms.</p>
       </div>
 
-    </div>
-
-  </div>
-
-</section><!-- /Services Section -->
-
-
-   <!-- Faq Section -->
-<!-- FAQ Section -->
-<section id="faq" class="faq section">
-
-  <div class="container section-title" data-aos="fade-up">
-    <h2>Frequently Asked Questions</h2>
-
-    <div class="title-shape">
-      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 0,10 C 40,0 60,20 100,10 C 140,0 160,20 200,10"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2">
-        </path>
-      </svg>
-    </div>
-
-    <p>
-      Answers to common questions about my backend engineering experience,
-      technical approach, and development workflow.
-    </p>
-
-  </div>
-
-  <div class="container">
-
-    <div class="row justify-content-center">
-
-      <div class="col-lg-10" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="faq-container">
-
-          <div class="faq-item faq-active">
-            <h3>What technologies do you work with?</h3>
-            <div class="faq-content">
-              <p>I primarily build backend systems using Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, Docker, Linux, and GitHub Actions, with experience integrating third-party APIs and OAuth providers.</p>
-            </div>
-            <i class="faq-toggle bi bi-chevron-right"></i>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row align-items-center">
+          <div class="col-lg-4 mb-5 mb-lg-0">
+            <h2 class="fw-bold mb-4 servies-title">Backend Engineering</h2>
+            <p class="mb-4">From API architecture and authentication to distributed background jobs and third-party integrations, I build backend systems that are secure, maintainable, and ready for production.</p>
+            <a href="#contact" class="btn btn-outline-primary">Let's Connect</a>
           </div>
 
-          <div class="faq-item">
-            <h3>What kinds of backend systems have you built?</h3>
-            <div class="faq-content">
-              <p>I've worked on production SaaS platforms involving authentication, multi-tenant applications, scheduling systems, payment workflows, API integrations, background processing, and scalable REST APIs.</p>
+          <div class="col-lg-8">
+            <div class="row g-4">
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-item">
+                  <i class="bi bi-diagram-3 icon"></i>
+                  <h3><a href="#">REST API Architecture</a></h3>
+                  <p>Designing scalable REST APIs with Django REST Framework, authentication, permissions, versioning, and maintainable service layers.</p>
+                </div>
+              </div>
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-item">
+                  <i class="bi bi-plug icon"></i>
+                  <h3><a href="#">Third-Party Integrations</a></h3>
+                  <p>Integrating payment gateways, Google services, OAuth providers, webhooks, and external APIs into production systems.</p>
+                </div>
+              </div>
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="service-item">
+                  <i class="bi bi-clock-history icon"></i>
+                  <h3><a href="#">Background Processing</a></h3>
+                  <p>Building asynchronous workflows with Celery and Redis for scheduling, notifications, retries, and long-running tasks.</p>
+                </div>
+              </div>
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="service-item">
+                  <i class="bi bi-shield-check icon"></i>
+                  <h3><a href="#">Production Engineering</a></h3>
+                  <p>Deploying containerized applications, writing automated tests, optimizing PostgreSQL performance, and building reliable backend infrastructure.</p>
+                </div>
+              </div>
             </div>
-            <i class="faq-toggle bi bi-chevron-right"></i>
           </div>
-
-          <div class="faq-item">
-            <h3>How do you ensure code quality?</h3>
-            <div class="faq-content">
-              <p>I write unit and integration tests using Pytest, Factory Boy, and mocking, follow clean architecture principles, perform code reviews, and automate quality checks through CI pipelines.</p>
-            </div>
-            <i class="faq-toggle bi bi-chevron-right"></i>
-          </div>
-
-          <div class="faq-item">
-            <h3>Do you have experience with third-party integrations?</h3>
-            <div class="faq-content">
-              <p>Yes. I've integrated Google APIs, OAuth providers, payment systems, webhooks, email services, and other REST APIs while handling authentication, retries, and error recovery.</p>
-            </div>
-            <i class="faq-toggle bi bi-chevron-right"></i>
-          </div>
-
-          <div class="faq-item">
-            <h3>How do you approach backend architecture?</h3>
-            <div class="faq-content">
-              <p>I focus on modular design, separation of concerns, service-oriented architecture, efficient database modeling, caching, asynchronous processing, and maintainable codebases that scale as products grow.</p>
-            </div>
-            <i class="faq-toggle bi bi-chevron-right"></i>
-          </div>
-
-          <div class="faq-item">
-            <h3>Are your applications production-ready?</h3>
-            <div class="faq-content">
-              <p>Yes. I build applications with security, testing, logging, background jobs, containerization, and deployment in mind, following practices used in production SaaS environments.</p>
-            </div>
-            <i class="faq-toggle bi bi-chevron-right"></i>
-          </div>
-
         </div>
+      </div>
+    </section><!-- /Services Section -->
 
+    <!-- FAQ Section -->
+    <section id="faq" class="faq section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Frequently Asked Questions</h2>
+        <div class="title-shape">
+          <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 0,10 C 40,0 60,20 100,10 C 140,0 160,20 200,10" fill="none" stroke="currentColor" stroke-width="2"></path>
+          </svg>
+        </div>
+        <p>Answers to common questions about my backend engineering experience, technical approach, and development workflow.</p>
       </div>
 
-    </div>
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10" data-aos="fade-up" data-aos-delay="100">
+            <div class="faq-container">
 
-  </div>
+              <div class="faq-item faq-active">
+                <h3>What technologies do you work with?</h3>
+                <div class="faq-content">
+                  <p>I primarily build backend systems using Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, Docker, Linux, and GitHub Actions, with experience integrating third-party APIs and OAuth providers.</p>
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div>
 
-</section><!-- /Faq Section -->
+              <div class="faq-item">
+                <h3>What kinds of backend systems have you built?</h3>
+                <div class="faq-content">
+                  <p>I've worked on production SaaS platforms involving authentication, multi-tenant applications, scheduling systems, payment workflows, API integrations, background processing, and scalable REST APIs.</p>
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div>
 
+              <div class="faq-item">
+                <h3>How do you ensure code quality?</h3>
+                <div class="faq-content">
+                  <p>I write unit and integration tests using Pytest, Factory Boy, and mocking, follow clean architecture principles, perform code reviews, and automate quality checks through CI pipelines.</p>
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div>
+
+              <div class="faq-item">
+                <h3>Do you have experience with third-party integrations?</h3>
+                <div class="faq-content">
+                  <p>Yes. I've integrated Google APIs, OAuth providers, payment systems, webhooks, email services, and other REST APIs while handling authentication, retries, and error recovery.</p>
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div>
+
+              <div class="faq-item">
+                <h3>How do you approach backend architecture?</h3>
+                <div class="faq-content">
+                  <p>I focus on modular design, separation of concerns, service-oriented architecture, efficient database modeling, caching, asynchronous processing, and maintainable codebases that scale as products grow.</p>
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div>
+
+              <div class="faq-item">
+                <h3>Are your applications production-ready?</h3>
+                <div class="faq-content">
+                  <p>Yes. I build applications with security, testing, logging, background jobs, containerization, and deployment in mind, following practices used in production SaaS environments.</p>
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Faq Section -->
 
     <!-- Contact Section -->
-<section id="contact" class="contact section light-background">
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
-    <div class="row g-5">
-      <div class="col-lg-6">
-        <div class="content" data-aos="fade-up" data-aos-delay="200">
-          <div class="section-category mb-3">Contact</div>
-          <h2 class="display-5 mb-4">Interested in building scalable backend systems or looking for a Backend Engineer?Let's discuss how I can contribute to your team.</h2>
+    <section id="contact" class="contact section light-background">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <div class="content" data-aos="fade-up" data-aos-delay="200">
+              <div class="section-category mb-3">Contact</div>
+              <h2 class="display-5 mb-4">Interested in building scalable backend systems or looking for a Backend Engineer? Let's discuss how I can contribute to your team.</h2>
 
-          <div class="contact-info mt-5">
-            <div class="info-item d-flex mb-3">
-              <i class="bi bi-envelope-at me-3"></i>
-              <span>muhamedkamal@outlook.com</span>
+              <div class="contact-info mt-5">
+                <div class="info-item d-flex mb-3">
+                  <i class="bi bi-envelope-at me-3"></i>
+                  <span>muhamedkamal@outlook.com</span>
+                </div>
+                <div class="info-item d-flex mb-3">
+                  <i class="bi bi-telephone me-3"></i>
+                  <span>+201020419495</span>
+                </div>
+                <div class="info-item d-flex mb-4">
+                  <i class="bi bi-geo-alt me-3"></i>
+                  <span>Alexandria, Egypt</span>
+                </div>
+              </div>
             </div>
+          </div>
 
-            <div class="info-item d-flex mb-3">
-              <i class="bi bi-telephone me-3"></i>
-              <span>+201020419495</span>
+          <div class="col-lg-6">
+            <div class="contact-form card" data-aos="fade-up" data-aos-delay="300">
+              <div class="card-body p-4 p-lg-5">
+                <form id="contactForm">
+                  <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary" id="contactSubmitBtn">Send Message</button>
+                </form>
+                <div class="form-feedback" id="formFeedback" role="status" aria-live="polite">
+                  <i class="bi bi-check-circle-fill" id="feedbackIcon"></i>
+                  <span>
+                    <span class="fb-title" id="feedbackTitle"></span>
+                    <span id="feedbackText"></span>
+                  </span>
+                </div>
+              </div>
             </div>
-
-            <div class="info-item d-flex mb-4">
-              <i class="bi bi-geo-alt me-3"></i>
-              <span>Alexandria, Egypt</span>
-            </div>
-
-            
           </div>
         </div>
       </div>
-
-      <div class="col-lg-6">
-        <div class="contact-form card" data-aos="fade-up" data-aos-delay="300">
-          <div class="card-body p-4 p-lg-5">
-            <form id="contactForm">
-            <div class="mb-3">
-              <label for="name" class="form-label">Name</label>
-              <input type="text" class="form-control" id="name" name="name" required>
-            </div>
-            <div class="mb-3">
-              <label for="email" class="form-label">Email</label>
-              <input type="email" class="form-control" id="email" name="email" required>
-            </div>
-            <div class="mb-3">
-              <label for="message" class="form-label">Message</label>
-              <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" id="contactSubmitBtn">Send Message</button>
-          </form>
-            <!-- nicer inline feedback -->
-<div class="form-feedback" id="formFeedback" role="status" aria-live="polite">
-  <i class="bi bi-check-circle-fill" id="feedbackIcon"></i>
-  <span>
-    <span class="fb-title" id="feedbackTitle"></span>
-    <span id="feedbackText"></span>
-  </span>
-</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section><!-- /Contact Section -->
+    </section><!-- /Contact Section -->
 
 <!-- =========================================================
-     AMPLITUDE EVENTS — UPDATED WITH CUSTOM EVENT PROPERTIES
+     AMPLITUDE EVENTS
      ========================================================= -->
 
-<!-- 1. Resume Viewed (with location property) -->
 <script>
 document.getElementById("resume-btn").addEventListener("click", function () {
-    amplitude.track("Resume Viewed", {
-        location: "resume_section"
-    });
+    amplitude.track("Resume Viewed", { location: "resume_section" });
 });
-</script>
-
-<!-- 2. GitHub Clicked (with location property) -->
-<script>
 document.getElementById("github-link").addEventListener("click", function () {
-    amplitude.track("GitHub Clicked", {
-        location: "header"
-    });
+    amplitude.track("GitHub Clicked", { location: "header" });
 });
-</script>
-
-<!-- 3. LinkedIn Clicked (with location property) -->
-<script>
 document.getElementById("linkedin-link").addEventListener("click", function () {
-    amplitude.track("LinkedIn Clicked", {
-        location: "header"
-    });
+    amplitude.track("LinkedIn Clicked", { location: "header" });
 });
 </script>
 
@@ -788,32 +713,21 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
     function showFeedback(type, title, text) {
       clearTimeout(hideTimer);
       feedback.classList.remove('success', 'error', 'show');
-      // force reflow so the fade-in always replays
       void feedback.offsetWidth;
-
       feedback.classList.add(type, 'show');
       fbIcon.className = type === 'success'
         ? 'bi bi-check-circle-fill'
         : 'bi bi-exclamation-triangle-fill';
       fbTitle.textContent = title;
       fbText.textContent  = text;
-
-      // auto-hide success after 6s (errors stay until next attempt)
       if (type === 'success') {
-        hideTimer = setTimeout(function () {
-          feedback.classList.remove('show');
-        }, 6000);
+        hideTimer = setTimeout(function () { feedback.classList.remove('show'); }, 6000);
       }
     }
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-
-      // basic guard: let browser show its own required-field UI if empty
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
+      if (!form.checkValidity()) { form.reportValidity(); return; }
 
       amplitude.track("Contact Form Submitted", {
         form_id: "contactForm",
@@ -822,7 +736,6 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
         has_message: document.getElementById("message").value.length > 0
       });
 
-      // loading state
       submitBtn.classList.add('is-loading');
       submitBtn.disabled = true;
       feedback.classList.remove('show');
@@ -832,76 +745,48 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
           submitBtn.classList.remove('is-loading');
           submitBtn.disabled = false;
           form.reset();
-          showFeedback(
-            'success',
-            'Message sent!',
-            'Thanks for reaching out — I\'ll get back to you within 24 hours.'
-          );
+          showFeedback('success', 'Message sent!', 'Thanks for reaching out — I\'ll get back to you within 24 hours.');
         })
         .catch(function (error) {
           console.error('EmailJS error:', error);
           submitBtn.classList.remove('is-loading');
           submitBtn.disabled = false;
-          showFeedback(
-            'error',
-            'Something went wrong.',
-            'Please try again, or email me directly at muhamedkamal@outlook.com.'
-          );
+          showFeedback('error', 'Something went wrong.', 'Please try again, or email me directly at muhamedkamal@outlook.com.');
         });
     });
   })();
 </script>
 
-<!-- =========================================================
-     AMPLITUDE EVENTS — ALL EVENTS WITH FULL PROPERTIES
-     ========================================================= -->
 <script>
 (function () {
-
-  // 1. Hero CTA buttons (with button property)
   var viewWorkBtn = document.getElementById("hero-view-work-btn");
-  if (viewWorkBtn) {
-    viewWorkBtn.addEventListener("click", function () {
-      amplitude.track("Hero CTA Clicked", { 
-        button: "View My Work",
-        section: "hero"
-      });
-    });
-  }
+  if (viewWorkBtn) viewWorkBtn.addEventListener("click", function () {
+    amplitude.track("Hero CTA Clicked", { button: "View My Work", section: "hero" });
+  });
 
   var letsConnectBtn = document.getElementById("hero-lets-connect-btn");
-  if (letsConnectBtn) {
-    letsConnectBtn.addEventListener("click", function () {
-      amplitude.track("Hero CTA Clicked", { 
-        button: "Let's Connect",
-        section: "hero"
-      });
-    });
-  }
+  if (letsConnectBtn) letsConnectBtn.addEventListener("click", function () {
+    amplitude.track("Hero CTA Clicked", { button: "Let's Connect", section: "hero" });
+  });
 
-  // 2. Portfolio project details clicked (with project, category, position)
   document.querySelectorAll(".portfolio-details-link").forEach(function (link) {
     link.addEventListener("click", function () {
       amplitude.track("Portfolio Item Clicked", {
         project: this.getAttribute("data-project") || this.getAttribute("href"),
-        category: "Web Development",
-        position: parseInt(this.getAttribute("data-position")) || 0
+        category: "Backend / SaaS",
+        href: this.getAttribute("href")
       });
     });
   });
 
-  // 3. Portfolio image previewed (with project)
   document.querySelectorAll(".preview-link").forEach(function (link) {
     link.addEventListener("click", function () {
       var parentCard = this.closest(".portfolio-card");
       var projectName = parentCard ? parentCard.querySelector(".details-link")?.getAttribute("data-project") : "unknown";
-      amplitude.track("Portfolio Image Previewed", {
-        project: projectName || "unknown"
-      });
+      amplitude.track("Portfolio Image Previewed", { project: projectName || "unknown" });
     });
   });
 
-  // 4. FAQ item opened/closed (with question property)
   document.querySelectorAll(".faq-item").forEach(function (item) {
     var observer = new MutationObserver(function (mutations) {
       mutations.forEach(function (mutation) {
@@ -919,7 +804,6 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
     observer.observe(item, { attributes: true });
   });
 
-  // 5. Section viewed (with section property)
   var sectionsSeen = {};
   var sectionsToTrack = [
     { id: "services", name: "Services Section Viewed", section: "Services" },
@@ -928,48 +812,37 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
     { id: "contact", name: "Contact Section Viewed", section: "Contact" },
     { id: "resume", name: "Resume Section Viewed", section: "Resume" }
   ];
-
   var intersectionObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting && !sectionsSeen[entry.target.id]) {
         sectionsSeen[entry.target.id] = true;
         var match = sectionsToTrack.find(function (s) { return s.id === entry.target.id; });
-        if (match) {
-          amplitude.track(match.name, { section: match.section });
-        }
+        if (match) amplitude.track(match.name, { section: match.section });
       }
     });
   }, { threshold: 0.3 });
-
   sectionsToTrack.forEach(function (s) {
     var el = document.getElementById(s.id);
     if (el) intersectionObserver.observe(el);
   });
 
-  // 6. Footer social links (with platform property)
   document.querySelectorAll("#footer a").forEach(function (link) {
     link.addEventListener("click", function () {
       var href = this.getAttribute("href") || "";
       var platform = href.includes("github") ? "GitHub" : href.includes("linkedin") ? "LinkedIn" : "Unknown";
-      amplitude.track("Footer Social Clicked", { 
-        platform: platform,
-        location: "footer"
-      });
+      amplitude.track("Footer Social Clicked", { platform: platform, location: "footer" });
     });
   });
 
-  // 7. Navigation link clicks (with link property)
   document.querySelectorAll("#navmenu a").forEach(function (link) {
     link.addEventListener("click", function () {
-      var linkText = this.textContent.trim() || "unknown";
       amplitude.track("Navigation Link Clicked", {
-        link: linkText,
+        link: this.textContent.trim() || "unknown",
         href: this.getAttribute("href") || "unknown"
       });
     });
   });
 
-  // 8. Scroll depth (with percentage property)
   var scrollDepths = { 25: false, 50: false, 75: false, 100: false };
   window.addEventListener("scroll", function () {
     var scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
@@ -982,7 +855,6 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
     }
   });
 
-  // 9. Contact form started (with form_id property)
   var contactForm = document.getElementById("contactForm");
   if (contactForm) {
     var formStarted = false;
@@ -990,7 +862,7 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
       field.addEventListener("focus", function () {
         if (!formStarted) {
           formStarted = true;
-          amplitude.track("Contact Form Started", { 
+          amplitude.track("Contact Form Started", {
             form_id: "contactForm",
             field_name: this.getAttribute("name") || "unknown"
           });
@@ -999,39 +871,28 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
     });
   }
 
-  // 10. Services CTA button (with button property)
   var servicesCta = document.querySelector(".services .btn-outline-primary");
   if (servicesCta) {
     servicesCta.addEventListener("click", function () {
-      amplitude.track("Services CTA Clicked", {
-        button: "Let's Work Together",
-        section: "Services"
-      });
+      amplitude.track("Services CTA Clicked", { button: "Let's Work Together", section: "Services" });
     });
   }
-
 })();
 </script>
 
   </main>
 
   <footer id="footer" class="footer">
-
     <div class="container">
-     
       <div class="social-links d-flex justify-content-center">
         <a href="https://github.com/MohamedKamaal?tab=repositories"><i class="bi bi-github"></i></a>
         <a href="https://www.linkedin.com/in/mohamedkamal-backend/"><i class="bi bi-linkedin"></i></a>
       </div>
-    
     </div>
-
   </footer>
 
-  <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
-  <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
@@ -1039,7 +900,6 @@ document.getElementById("linkedin-link").addEventListener("click", function () {
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
-  <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
 </body>
